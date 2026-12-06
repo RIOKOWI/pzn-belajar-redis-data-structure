@@ -220,6 +220,10 @@ contoh :
 4) "24"
 5) "alamat"
 6) "jaktim"
+127.0.0.1:6379> hset "siswa:1" umur 20 <!-- mengganti value umur yang sudah ada -->
+(integer) 0
+127.0.0.1:6379> hget "siswa:1" umur
+"20" <!-- sebelumnya 25 -->
 127.0.0.1:6379> 
 ```
 
@@ -230,5 +234,14 @@ contoh :
 
 contoh :
 ```
-
+<!-- hash increment decrement -->
+127.0.0.1:6379> hincrby "siswa:1" umur 100 <!-- nambahin umur +100 -->
+(integer) 120 <!-- hasil increment -->
+127.0.0.1:6379> hincrby "siswa:1" umur -10 <!-- kurangin umur -10 -->
+(integer) 110 <!-- hasil decrement -->
+127.0.0.1:6379> hincrby "siswa:2" umur -5 <!-- kurangin umur -6 -->
+(integer) 19 <!-- hasil decrement -->
+127.0.0.1:6379> hincrby "siswa:3" umur 1 <!-- nambahin umur +1 -->
+(integer) 20 <!-- hasil increment -->
+127.0.0.1:6379> 
 ```
