@@ -142,6 +142,16 @@ contoh :
 127.0.0.1:6379> 
 ```
 
+```
+<!-- cara menghapus data di sets -->
+127.0.0.1:6379> srem race "bob" "rio" "achyar" <!-- ingin menghapus 3 data -->
+(integer) 1 <!-- yang berhasil di hapus cuma 1(bob) sisanya tidak ada datanya di dalam key race -->
+127.0.0.1:6379> smembers race <!-- hasil setelah hapus data -->
+1) "res"
+2) "pitt"
+127.0.0.1:6379> 
+```
+
 
 
 ## Membandingkan Set
