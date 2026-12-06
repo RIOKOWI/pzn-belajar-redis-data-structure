@@ -313,7 +313,34 @@ contoh :
 
 contoh :
 ```
-
+<!-- cara add dan lihat streams -->
+127.0.0.1:6379> ping
+PONG
+127.0.0.1:6379> xadd app.log * level "info" message "contoh log info" <!-- tambah stream di key app.log dengan * id bebas dan field(level & message) beserta value nya -->
+"1796597428348-0"
+127.0.0.1:6379> xadd app.log * level "warning" message "contoh log warning" <!-- tambah stream di key app.log dengan * id bebas dan field(level & message) beserta value nya -->
+"1796597444970-0"
+127.0.0.1:6379> xadd app.log * level "error" message "contoh log error" <!-- tambah stream di key app.log dengan * id bebas dan field(level & message) beserta value nya -->
+"1796597454763-0"
+127.0.0.1:6379> xread streams app.log 0 <!-- lihat data stream semenjak atau dari id 0 -->
+1) 1) "app.log"
+   2) 1) 1) "1796597428348-0"
+         2) 1) "level"
+            2) "info"
+            3) "message"
+            4) "contoh log info"
+      2) 1) "1796597444970-0"
+         2) 1) "level"
+            2) "warning"
+            3) "message"
+            4) "contoh log warning"
+      3) 1) "1796597454763-0"
+         2) 1) "level"
+            2) "error"
+            3) "message"
+            4) "contoh log error"
+            <!-- kebaca semua streamnya -->
+127.0.0.1:6379> 
 ```
 
 
