@@ -251,7 +251,7 @@ contoh :
 # Sorted Sets
 ## Sorted Sets
 - Sorted Sets adalah struktur data mirip Sets, namun datanya diurutkan sesuai nilai score yang kita tentukan
-- Jika terdapat score dengan nilai yang sama, secara otomatis akan diurutkan secara lexicographically
+- Jika terdapat score dengan nilai yang sama, secara otomatis akan diurutkan secara lexicographically(abjad)
 - Dalam Sorted Sets, data dikatakan unik jika Value dan Score nya sama, artinya kita masih bisa menambahkan Value sama, jika Score nya berbeda
 - Score bernilai number, dan diurutkan secara ascending (dari terkecil ke terbesar)
 
@@ -263,7 +263,22 @@ contoh :
 
 contoh :
 ```
-
+127.0.0.1:6379> zadd rank 100 "rio" <!-- tambah data di key rank dengan score & value -->
+(integer) 1
+127.0.0.1:6379> zadd rank 90 "bob" <!-- tambah data di key rank dengan score & value -->
+(integer) 1
+127.0.0.1:6379> zadd rank 95 "res" <!-- tambah data di key rank dengan score & value -->
+(integer) 1
+127.0.0.1:6379> zcard rank <!-- melihat ada berapa data di key rank -->
+(integer) 3
+127.0.0.1:6379> zrange rank 0 3 <!-- lihat data index 1-4 di key rank -->
+1) "bob" <!-- di tampilkan urut secara ascending(score terendah) -->
+2) "res"
+3) "rio"
+127.0.0.1:6379> zrange rank 95 100 byscore <!-- munculin data di key rank tapi filter by score di antara 95 & 100 -->
+1) "res"
+2) "rio"
+127.0.0.1:6379> 
 ```
 
 ```
