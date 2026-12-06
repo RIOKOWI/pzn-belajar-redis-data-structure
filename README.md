@@ -245,3 +245,27 @@ contoh :
 (integer) 20 <!-- hasil increment -->
 127.0.0.1:6379> 
 ```
+
+---
+
+# Sorted Sets
+## Sorted Sets
+- Sorted Sets adalah struktur data mirip Sets, namun datanya diurutkan sesuai nilai score yang kita tentukan
+- Jika terdapat score dengan nilai yang sama, secara otomatis akan diurutkan secara lexicographically
+- Dalam Sorted Sets, data dikatakan unik jika Value dan Score nya sama, artinya kita masih bisa menambahkan Value sama, jika Score nya berbeda
+- Score bernilai number, dan diurutkan secara ascending (dari terkecil ke terbesar)
+
+## Sorted Sets Command
+- Terdapat banyak sekali perintah-perintah yang bisa kita gunakan untuk struktur data Hashes
+- Kita bisa lihat semua perintahnya di halaman dokumentasi :
+[https://redis.io/commands/?group=sorted-set](https://redis.io/commands/?group=sorted-set)
+
+
+contoh :
+```
+
+```
+
+```
+
+```
