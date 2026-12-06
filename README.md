@@ -416,6 +416,65 @@ contoh :
 contoh :
 
 ```
+<!-- terminal 1 -->
+127.0.0.1:6379> xgroup create regist member $ mkstream <!-- membuat stream(regist) dan group consumer(member) $(baca id paling akhir) mkstream(paksa buat, walaupun gak ada data di dalam stream regist) -->
+OK
+127.0.0.1:6379> xgroup createconsumer regist member member-consumer-1 <!-- membuat consumer untuk stream(regist) pada group consumer(member) dengan nama(member-consumer-1) -->
+(integer) 1
+127.0.0.1:6379> xgroup createconsumer regist member member-consumer-2 <!-- membuat consumer untuk stream(regist) pada group consumer(member) dengan nama(member-consumer-2) -->
+(integer) 1
+127.0.0.1:6379> xadd regist * useId 1 <!-- menambahkan data ke stream(regist) -->
+"1796598847817-0"
+127.0.0.1:6379> xadd regist * useId 2 <!-- menambahkan data ke stream(regist) -->
+"1796598850066-0"
+127.0.0.1:6379> xadd regist * useId 2 <!-- menambahkan data ke stream(regist) -->
+"1796598851413-0"
+127.0.0.1:6379> xadd regist * useId 3 <!-- menambahkan data ke stream(regist) -->
+"1796598858018-0"
+127.0.0.1:6379> xadd regist * useId 4 <!-- menambahkan data ke stream(regist) -->
+"1796598860328-0"
+127.0.0.1:6379> 
+
+```
+
+```
+<!-- terminal 2 -->
+127.0.0.1:6379> xreadgroup group member member-consumer-1 count 1 block 0 streams regist > 
+<!-- baca group(member) dengan nama member(member-consumer-1) count(baca data 1 aja) block 0(tungguin sampe kapan pun) streams(pada stream regist) >(data yang belum pernah di baca consumer lain)-->
+1) 1) "regist"
+   2) 1) 1) "1796598847817-0"
+         2) 1) "useId"
+            2) "1"
+127.0.0.1:6379> xreadgroup group member member-consumer-1 count 1 block 0 streams regist > 
+<!-- baca group(member) dengan nama member(member-consumer-1) count(baca data 1 aja) block 0(tungguin sampe kapan pun) streams(pada stream regist) >(data yang belum pernah di baca consumer lain)-->
+1) 1) "regist"
+   2) 1) 1) "1796598851413-0"
+         2) 1) "useId"
+            2) "2"
+127.0.0.1:6379> xreadgroup group member member-consumer-1 count 1 block 0 streams regist > 
+<!-- baca group(member) dengan nama member(member-consumer-1) count(baca data 1 aja) block 0(tungguin sampe kapan pun) streams(pada stream regist) >(data yang belum pernah di baca consumer lain)-->
+1) 1) "regist"
+   2) 1) 1) "1796598860328-0"
+         2) 1) "useId"
+            2) "4"
+127.0.0.1:6379> 
+```
+
+```
+<!-- terminal 3 -->
+127.0.0.1:6379> xreadgroup group member member-consumer-1 count 1 block 0 streams regist >
+<!-- baca group(member) dengan nama member(member-consumer-2) count(baca data 1 aja) block 0(tungguin sampe kapan pun) streams(pada stream regist) >(data yang belum pernah di baca consumer lain)-->
+1) 1) "regist"
+   2) 1) 1) "1796598850066-0"
+         2) 1) "useId"
+            2) "2"
+127.0.0.1:6379> xreadgroup group member member-consumer-1 count 1 block 0 streams regist >
+<!-- baca group(member) dengan nama member(member-consumer-2) count(baca data 1 aja) block 0(tungguin sampe kapan pun) streams(pada stream regist) >(data yang belum pernah di baca consumer lain)-->
+1) 1) "regist"
+   2) 1) 1) "1796598858018-0"
+         2) 1) "useId"
+            2) "3"
+127.0.0.1:6379> 
 ```
 
 ---
