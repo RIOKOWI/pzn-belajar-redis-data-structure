@@ -494,5 +494,16 @@ OK
 contoh :
 
 ```
-
+<!-- cara tambah geoloaction longitude latitude -->
+127.0.0.1:6379> geoadd warkop.loc 106.1759838 -6.1209248 pakj <!-- tambah geo dengan key(warkop.loc) dengan(long & latitude) dan nama user(pakj)-->
+(integer) 1
+127.0.0.1:6379> geoadd warkop.loc 106.7967773 -6.1888675 gusfring <!-- tambah geo dengan key(warkop.loc) dengan(long & latitude) dan nama user(gusfring)-->
+(integer) 1
+127.0.0.1:6379> geopos warkop.loc pakj <!-- lihat longitude & latitude dari key dan user -->
+1) 1) "106.1759814620018"
+   2) "-6.120924499288215"
+127.0.0.1:6379> geopos warkop.loc gusfring <!-- lihat longitude & latitude dari key dan user -->
+1) 1) "106.79677873849869"
+   2) "-6.188867699964298"
+127.0.0.1:6379> 
 ```
