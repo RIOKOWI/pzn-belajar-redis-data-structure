@@ -159,3 +159,28 @@ contoh :
 - SDIFF digunakan untuk melihat perbedaan (different) dari Sets pertama dengan Sets lainnya
 - SINTER digunakan untuk melihat kesamaan (intersect) dari beberapa Sets
 - SUNION digunakan untuk melihat gabungan unik (union) dari beberapa Sets
+
+contoh:
+
+```
+<!-- compare sets -->
+127.0.0.1:6379> sadd race2 "bob" "sayidina" "ali" <!-- tambah data sets ke race2 -->
+(integer) 3
+127.0.0.1:6379> sadd race3 "bob" "sadino" "hilman" <!-- tambah data sets ke race3 -->
+(integer) 3
+127.0.0.1:6379> sdiff race2 race3 <!-- bandingin perbedaan data dari 2 key by key pertama(race2) -->
+1) "ali"
+2) "sayidina"
+127.0.0.1:6379> sdiff race3 race2 <!-- bandingin perbedaan data dari 2 key by key pertama(race3) -->
+1) "sadino"
+2) "hilman"
+127.0.0.1:6379> sinter race2 race3 <!-- bandingin kesamaan data antar 2 key -->
+1) "bob"
+127.0.0.1:6379> sunion race2 race3 <!-- gabungin semua data yang beda dari 2 key(data yang sama tampilin 1 aja, bob) -->
+1) "sadino"
+2) "ali"
+3) "sayidina"
+4) "hilman"
+5) "bob"
+127.0.0.1:6379> 
+```
