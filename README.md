@@ -42,3 +42,36 @@ Tiap jenis Struktur Data memiliki kegunaan masing-masing, sehingga kita bisa gun
 [https://redis.io/commands/?group=list](https://redis.io/commands/?group=list)
 
 
+```
+<!-- lists as queue -->
+127.0.0.1:6379> ping
+PONG
+127.0.0.1:6379> lpush queue "kk ungkung" <!-- masukin antrian ke kiri index 0 -->
+(integer) 1
+127.0.0.1:6379> lpush queue "kungfu fa fa" <!-- masukin antrian ke kiri geser kk ungkung -->
+(integer) 2
+127.0.0.1:6379> lpush queue "resbob" <!-- masukin antrian ke kiri geser kungfu fa fa -->
+(integer) 3
+127.0.0.1:6379> lrange queue 0 2 <!-- lihat semua data dari index 0-2 -->
+1) "resbob"
+2) "kungfu fa fa"
+3) "kk ungkung"
+127.0.0.1:6379> rpush queue "rio" <!-- nambahin data ke antrian index baru/ke-4 -->
+(integer) 4
+127.0.0.1:6379> lrange queue 0 10
+1) "resbob"
+2) "kungfu fa fa"
+3) "kk ungkung"
+4) "rio" <!-- rpop -->
+127.0.0.1:6379> rpop queue 1 <!-- ambil & hapus data queue 1 aja dari kanan -->
+1) "rio"
+127.0.0.1:6379> rpop queue 1 <!-- ambil & hapus data queue 1 aja dari kanan -->
+1) "kk ungkung"
+127.0.0.1:6379> rpop queue 1 <!-- ambil & hapus data queue 1 aja dari kanan -->
+1) "kungfu fa fa"
+127.0.0.1:6379> rpop queue 1 <!-- ambil & hapus data queue 1 aja dari kanan -->
+1) "resbob"
+127.0.0.1:6379> lrange queue 0 10 <!-- lihat data queue index 0-10 -->
+(empty array) <!-- kosong karna data sudah out pake rpop. konsep FIFO -->
+127.0.0.1:6379> 
+```
