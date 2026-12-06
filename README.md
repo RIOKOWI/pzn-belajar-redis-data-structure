@@ -263,6 +263,7 @@ contoh :
 
 contoh :
 ```
+<!-- cara nambah dan lihat data ke sorted set -->
 127.0.0.1:6379> zadd rank 100 "rio" <!-- tambah data di key rank dengan score & value -->
 (integer) 1
 127.0.0.1:6379> zadd rank 90 "bob" <!-- tambah data di key rank dengan score & value -->
@@ -282,5 +283,13 @@ contoh :
 ```
 
 ```
-
+<!-- ambil/hapus data sorted set -->
+127.0.0.1:6379> zrem rank rio <!-- hapus sorted set value nya rio -->
+(integer) 1
+127.0.0.1:6379> zremrangebyscore rank 0 90 <!-- hapus semua sorted set di antara score 0-90 -->
+(integer) 1
+127.0.0.1:6379> zrange rank 0 -1 withscores <!-- lihat semua data sorted set beserta score nya -->
+1) "res"
+2) "95"
+127.0.0.1:6379> 
 ```
