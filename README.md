@@ -184,3 +184,33 @@ contoh:
 5) "bob"
 127.0.0.1:6379> 
 ```
+
+
+---
+
+
+# Hashes
+## Hashes
+- Hashes adalah struktur data berbentuk pair (key-value)
+- Dengan menggunakan struktur data Hashes ini, kita bisa menentukan key untuk value yang kita ingin gunakan
+- Berbeda dengan Lists yang menggunakan index, pada Hashes, kita bisa menggunakan key apapun yang kita mau
+
+## Hashes Commands
+- Terdapat banyak sekali perintah-perintah yang bisa kita gunakan untuk struktur data Hashes
+- Kita bisa lihat semua perintahnya di halaman dokumentasi :
+[https://redis.io/commands/?group=hash](https://redis.io/commands/?group=hash)
+
+contoh :
+```
+
+```
+
+
+## Increment & Decrement
+- Redis memiliki perintah yang bisa digunakan untuk melakukan increment dan decrement pada value yang terdapat pada Hashes
+- Kita bisa menggunakan perintah HINCRBY
+
+contoh :
+```
+
+```
