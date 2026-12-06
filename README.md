@@ -58,7 +58,7 @@ PONG
 1) "resbob"
 2) "kungfu fa fa"
 3) "kk ungkung"
-127.0.0.1:6379> rpush queue "rio" <!-- nambahin data ke antrian index baru/ke-4 -->
+127.0.0.1:6379> rpush queue "rio" <!-- nambahin data ke antrian index terbaru/ke-3 -->
 (integer) 4
 127.0.0.1:6379> lrange queue 0 10
 1) "resbob"
@@ -125,13 +125,27 @@ PONG
 [https://redis.io/commands/?group=set](https://redis.io/commands/?group=set)
 
 
+contoh :
+
+```
+<!-- nambah data sets -->
+127.0.0.1:6379> sadd race "res" "bob" "pitt" <!-- nambah data sets ke key race -->
+(integer) 3
+127.0.0.1:6379> sadd race "pitt" "res" "bob" <!-- di tolak karna data sets nya sudah ada di dalam race, harus unique -->
+(integer) 0
+127.0.0.1:6379> scard race <!-- melihat jumlah data sets di dalam race -->
+(integer) 3
+127.0.0.1:6379> smembers race <!-- melihat semua data sets di dalam race -->
+1) "res"
+2) "bob"
+3) "pitt"
+127.0.0.1:6379> 
+```
+
+
+
 ## Membandingkan Set
 - Karena Sets adalah struktur data yang berisi nilai-nilai yang unik, jadi terdapat operasi yang bisa kita gunakan untuk membandingkan antar Sets
 - SDIFF digunakan untuk melihat perbedaan (different) dari Sets pertama dengan Sets lainnya
 - SINTER digunakan untuk melihat kesamaan (intersect) dari beberapa Sets
 - SUNION digunakan untuk melihat gabungan unik (union) dari beberapa Sets
-
-contoh :
-
-```
-```
