@@ -353,6 +353,51 @@ PONG
 
 [https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_34#slide=id.g2478bb4ed57_0_34](https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_34#slide=id.g2478bb4ed57_0_34)
 
+contoh :
+```
+<!-- terminal 1 -->
+127.0.0.1:6379> xadd masalah * test masalah
+"1796598079398-0"
+127.0.0.1:6379> xadd masalah * test rio <!-- stream baru/id yang akan datang  -->
+"1796598168348-0"
+127.0.0.1:6379> 
+```
+contoh :
+```
+<!-- terminal 2 -->
+127.0.0.1:6379> xread streams masalah 0
+1) 1) "masalah"
+   2) 1) 1) "1796598079398-0"
+         2) 1) "test"
+            2) "masalah"
+127.0.0.1:6379> xread block 0 streams masalah 1796598079398-0 <!-- baca stream dengan waktu tunggu unimited di key masalah pada id baru yang akan datang -->
+1) 1) "masalah"
+   2) 1) 1) "1796598168348-0"
+         2) 1) "test"
+            2) "rio"
+(23.45s)
+127.0.0.1:6379> 
+```
+contoh :
+```
+<!-- terminal 3 -->
+127.0.0.1:6379> xread streams masalah 0
+1) 1) "masalah"
+   2) 1) 1) "1796598079398-0"
+         2) 1) "test"
+            2) "masalah"
+127.0.0.1:6379> xread block 0 streams masalah 1796598079398-0 <!-- baca stream dengan waktu tunggu unimited di key masalah pada id baru yang akan datang -->
+1) 1) "masalah"
+   2) 1) 1) "1796598168348-0"
+         2) 1) "test"
+            2) "rio"
+(23.45s)
+127.0.0.1:6379> 
+```
+
+* note : terminal 2 & 3 akan langsung consume data yang dikirim oleh terminal 1
+
+
 
 ## Consumer Group
 
