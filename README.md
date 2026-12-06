@@ -293,3 +293,57 @@ contoh :
 2) "95"
 127.0.0.1:6379> 
 ```
+
+
+---
+
+
+# Streams
+## Streams
+- Streams adalah struktur data seperti log, dimana data akan bertambah terus di belakang (append-only)
+- Streams cocok untuk menyimpan data kejadian yang biasanya berurut
+- Setiap data yang kita masukkan ke dalam Streams, Redis akan membuatkan id unik jika tidak kita tentukan id nya
+- Data yang kita masukkan ke dalam Streams adalah data berupa key-value, seperti Hash
+
+
+## Streams Command
+- Terdapat banyak sekali perintah-perintah yang bisa kita gunakan untuk struktur data Streams
+- Kita bisa lihat semua perintahnya di halaman dokumentasi :
+[https://redis.io/commands/?group=stream](https://redis.io/commands/?group=stream)
+
+contoh :
+```
+
+```
+
+
+## Masalah dengan Stream
+- Saat kita membuat aplikasi, biasanya kita akan menjalankan di beberapa server, untuk menjaga high availability
+- Apa yang terjadi jika misal kita membaca data dari Redis Stream ketika aplikasi kita berjalan di beberapa Server?
+- Yang terjadi adalah, data yang sama akan dibaca oleh aplikasi di tiap Server, artinya bisa terjadi duplikasi ketika kita membaca Stream di aplikasi yang berjalan di beberapa Server
+
+[https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_0#slide=id.g2478bb4ed57_0_0](https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_0#slide=id.g2478bb4ed57_0_0)
+
+[https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_34#slide=id.g2478bb4ed57_0_34](https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_34#slide=id.g2478bb4ed57_0_34)
+
+
+## Consumer Group
+
+- Dalam Stream, yang membaca data kita sebut Consumer, artinya jika terdapat beberapa aplikasi membaca data ke Stream, artinya adalah Multiple Consumer
+- Pada masalah Multiple Consumer ini, kita bisa tangani dengan fitur bernama Consumer Group
+- Consumer Group akan memastikan bahwa dalam satu Group, data hanya akan dikirim ke salah satu Consumer saja, sehingga tidak terjadi data di baca lebih dari satu kali oleh Consumer yang berbeda
+
+[https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_10#slide=id.g2478bb4ed57_0_10](https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g2478bb4ed57_0_10#slide=id.g2478bb4ed57_0_10)
+
+
+## Menggunakan Consumer Group
+- Untuk menggunakan fitur Consumer Group, kita harus membuat Group terlebih dahulu menggunakan perintah XGROUP CREATE
+- Selanjutnya artinya saat kita ingin membaca data dari Stream, kita harus menyebutkan Group dan juga nama consumer nya, dengan perintah XREADGROUP
+
+
+contoh :
+
+```
+```
+
+---
