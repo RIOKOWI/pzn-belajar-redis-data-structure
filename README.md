@@ -22,3 +22,23 @@ Tiap jenis Struktur Data memiliki kegunaan masing-masing, sehingga kita bisa gun
 
 
 ---
+
+# Lists
+## Lists
+- Lists adalah struktur data berupa Linked List yang berisi data string
+- Lists mirip seperti Array, dimana tiap data yang terdapat di Lists memiliki nomor index
+- Lists biasa digunakan untuk membuat Queue (antrian) atau Stack (tumpukan)
+
+## Diagram : Linked List
+
+[https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g248b63ed91d_0_0#slide=id.g248b63ed91d_0_0](https://docs.google.com/presentation/d/1HW3WTptJk3mkz-8fYbxBIHf1X4cnfFQelyFHWxnj5qI/edit?slide=id.g248b63ed91d_0_0#slide=id.g248b63ed91d_0_0)
+
+
+
+## Lists Commands
+
+- Terdapat banyak sekali perintah-perintah yang bisa kita gunakan untuk struktur data List
+- Kita bisa lihat semua perintahnya di halaman dokumentasi :
+[https://redis.io/commands/?group=list](https://redis.io/commands/?group=list)
+
+
