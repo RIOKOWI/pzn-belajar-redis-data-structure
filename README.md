@@ -202,7 +202,25 @@ contoh:
 
 contoh :
 ```
-
+<!-- tambah hashes by key + value -->
+127.0.0.1:6379> hset "siswa:1" name "bob" umur 25 alamat "jakarta" <!-- set hash dengan key(siswa:1) dengan field(name=bob, umur=25, alamat=jakarta)-->
+(integer) 3
+127.0.0.1:6379> hset "siswa:2" name "mo" umur 24 alamat "jaktim" <!-- set hash dengan key(siswa:2) dengan field(name=mo, umur=24, alamat=jaktim)-->
+(integer) 3
+127.0.0.1:6379> hset "siswa:3" name "rio" umur 19 alamat "paskempruy" <!-- set hash dengan key(siswa:3) dengan field(name=rio, umur=19, alamat=paskempruy)-->
+(integer) 3
+127.0.0.1:6379> hget "siswa:1" name <!-- lihat data name dari key(siswa:1) -->
+"bob"
+127.0.0.1:6379> hget "siswa:3" name <!-- lihat data name dari key(siswa:3) -->
+"rio"
+127.0.0.1:6379> hgetall "siswa:2" <!-- lihat semua data field & value dari key(siswa:2) -->
+1) "name"
+2) "mo"
+3) "umur"
+4) "24"
+5) "alamat"
+6) "jaktim"
+127.0.0.1:6379> 
 ```
 
 
