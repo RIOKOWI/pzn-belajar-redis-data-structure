@@ -75,3 +75,35 @@ PONG
 (empty array) <!-- kosong karna data sudah out pake rpop. konsep FIFO -->
 127.0.0.1:6379> 
 ```
+
+```
+<!-- lists as stack -->
+127.0.0.1:6379> lpush stack "bapak"
+(integer) 1
+127.0.0.1:6379> lpush stack "ketik"
+(integer) 2
+127.0.0.1:6379> lpush stack "di google"
+(integer) 3
+127.0.0.1:6379> lpush stack "resbob"
+(integer) 4
+127.0.0.1:6379> lrange stack 0-3
+(error) ERR wrong number of arguments for 'lrange' command
+127.0.0.1:6379> lrange stack 0 3
+1) "resbob"
+2) "di google"
+3) "ketik"
+4) "bapak"
+127.0.0.1:6379> 
+127.0.0.1:6379> lpop stack 1 <!-- ambil & hapus data index pertama/0 -->
+1) "resbob"
+127.0.0.1:6379> lpop stack 1 <!-- ambil & hapus data index pertama/0 -->
+1) "di google
+127.0.0.1:6379> lpop stack 1 <!-- ambil & hapus data index pertama/0 -->
+1) "ketik"
+127.0.0.1:6379> lpop stack 1 <!-- ambil & hapus data index pertama/0 -->
+1) "bapak"
+127.0.0.1:6379> lrange stack 0 3 
+(empty array)
+127.0.0.1:6379> 
+<!--  -->
+```
