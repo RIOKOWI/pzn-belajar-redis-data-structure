@@ -478,3 +478,21 @@ OK
 ```
 
 ---
+
+
+# Geospatial
+## Geospatial
+- Struktur data geospatial digunakan untuk menyimpan data koordinat
+- Struktur data ini sangat bagus untuk mencari koordinat terdekat, jarak, radius dan lain-lain
+
+## Geospatial Command
+- Terdapat banyak sekali perintah-perintah yang bisa kita gunakan untuk struktur data Geospatial
+- Kita bisa lihat semua perintahnya di halaman dokumentasi :
+[https://redis.io/commands/?group=geo](https://redis.io/commands/?group=geo)
+
+
+contoh :
+
+```
+
+```
