@@ -507,3 +507,17 @@ contoh :
    2) "-6.188867699964298"
 127.0.0.1:6379> 
 ```
+
+
+```
+<!-- compare jarak antara 2 tempat -->
+127.0.0.1:6379> geodist warkop.loc pakj gusfring km <!-- compare jarak 2 tempat berdasarkan kilometer -->
+"69.0656"
+127.0.0.1:6379> geodist warkop.loc pakj gusfring m <!-- compare jarak 2 tempat berdasarkan meter -->
+"69065.6425"
+127.0.0.1:6379> geosearch warkop.loc fromlonlat 106.177293 -6.119095 byradius 1 km <!-- cari tempat terdekat 1 km dari lokasi saya -->
+1) "pakj"
+127.0.0.1:6379> geosearch warkop.loc fromlonlat 106.177293 -6.119095 byradius 70 km <!-- cari tempat terdekat 70 km dari lokasi saya -->
+1) "pakj"
+2) "gusfring"
+```
