@@ -521,3 +521,21 @@ contoh :
 1) "pakj"
 2) "gusfring"
 ```
+
+---
+
+# HyperLogLog
+## HyperLogLog
+- HyperLogLog adalah struktur data probabilistik untuk melakukan estimasi kardinalitas (jumlah data unik) dari Set
+- Struktur data probabilistik biasanya digunakan untuk membuat memory penyimpanan lebih efisien
+- Untuk menghitung jumlah data unik menggunakan Set, biasanya kita akan menggunakan struktur data Set, namun semakin banyak datanya, semakin besar ukuran Set nya
+- Dengan menggunakan HyperLogLog, kita bisa mengestimasi jumlah data unik Set, hanya dengan menggunakan maksimal 12KB memory, dan standar error 0,81%
+
+## Geospatial Command
+- Terdapat banyak sekali perintah-perintah yang bisa kita gunakan untuk struktur data HyperLogLog
+- Kita bisa lihat semua perintahnya di halaman dokumentasi :
+[https://redis.io/commands/?group=hyperloglog](https://redis.io/commands/?group=hyperloglog)
+
+contoh :
+```
+```
