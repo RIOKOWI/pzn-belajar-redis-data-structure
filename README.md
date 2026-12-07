@@ -538,4 +538,15 @@ contoh :
 
 contoh :
 ```
+127.0.0.1:6379> pfadd pengunjung rio bob mo joko owi <!-- tambah data ke key pengunjung -->
+(integer) 1
+127.0.0.1:6379> pfadd pengunjung mentari rindu rach joko owi <!-- tambah data ke key pengunjung -->
+(integer) 1
+127.0.0.1:6379> pfcount pengunjung <!-- melihat jumlah data pengunjung, tidak bisa lihat detail data pengunjung -->
+(integer) 8
+127.0.0.1:6379> del pengunjung <!-- delete key pengunjung -->
+(integer) 1
+127.0.0.1:6379> pfcount pengunjung
+(integer) 0
+127.0.0.1:6379> 
 ```
