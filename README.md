@@ -550,3 +550,21 @@ contoh :
 (integer) 0
 127.0.0.1:6379> 
 ```
+
+---
+
+# Struktur Data Lainnya
+## Struktur Data Lainnya
+
+- Selain struktur data yang sudah kita bahas, masih ada struktur data yang mungkin jarang kita gunakan, namun didukung oleh Redis
+- Bitmaps : [https://redis.io/docs/data-types/bitmaps/](https://redis.io/docs/data-types/bitmaps/)
+- Bitfields : [https://redis.io/docs/data-types/bitfields/](https://redis.io/docs/data-types/bitfields/)
+- Ini adalah struktur data untuk menyimpan data dalam tipe bit
+
+## Struktur Data Redis Stack / Enterprise
+
+
+- Di kelas ini, kita hanya membahas struktur data di Redis versi Open Source. Jika kita menggunakan Redis versi yang bukan Open Source atau versi Enterprise, terdapat struktur data lain yang didukung, seperti :
+- JSON : [https://redis.io/docs/data-types/json/](https://redis.io/docs/data-types/json/)
+- TimeSeries : [https://redis.io/docs/data-types/timeseries/](https://redis.io/docs/data-types/timeseries/)
+- Probabilistic : [https://redis.io/docs/data-types/probabilistic/](https://redis.io/docs/data-types/probabilistic/)
